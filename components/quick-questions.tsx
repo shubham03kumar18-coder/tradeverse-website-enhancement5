@@ -37,7 +37,7 @@ export default function QuickQuestions() {
       aria-label="Quick questions on WhatsApp"
     >
       <div
-        className="absolute top-0 left-1/2 -translate-x-1/2 w-96 h-px"
+        className="absolute top-0 left-1/2 -translate-x-1/2 w-96 max-w-full h-px"
         style={{ background: "linear-gradient(90deg, transparent, oklch(0.78 0.14 85 / 20%), transparent)" }}
         aria-hidden="true"
       />
