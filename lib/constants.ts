@@ -15,6 +15,10 @@ export const AUTO_MSG_ENCODED = encodeURIComponent(AUTO_MSG)
 
 export const WA_BASE = `https://wa.me/${WA_PHONE}?text=${AUTO_MSG_ENCODED}`
 
+export function makeWAMessage(message: string) {
+  return `https://wa.me/${WA_PHONE}?text=${encodeURIComponent(message)}`
+}
+
 export function makeWA(extra?: string) {
   if (!extra) return WA_BASE
   return `${WA_BASE}%0A%0A${encodeURIComponent(extra)}`

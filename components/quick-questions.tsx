@@ -1,29 +1,29 @@
-import { WA_BASE, WA_PHONE } from "@/lib/constants"
+import { WA_BASE, makeWAMessage } from "@/lib/constants"
 
 const questions = [
   {
     label: "Course Fees?",
-    text: "Hi! Can you please share the fees for your trading courses?",
+    text: "Course Fees?",
   },
   {
     label: "Batch Schedule?",
-    text: "Hi! When does the next batch start? What are the class timings?",
+    text: "Batch Schedule?",
   },
   {
     label: "Beginner Friendly?",
-    text: "Hi! I am a complete beginner. Which course should I start with?",
+    text: "Beginner Friendly?",
   },
   {
     label: "Online or Offline?",
-    text: "Hi! Are your classes online or offline? How are sessions conducted?",
+    text: "Online or Offline?",
   },
   {
     label: "Certificate?",
-    text: "Hi! Do you provide a certificate after course completion?",
+    text: "Certificate?",
   },
   {
     label: "1-on-1 Mentorship?",
-    text: "Hi! Do you offer personal mentorship? What does it include?",
+    text: "1-on-1 Mentorship?",
   },
 ]
 
@@ -58,7 +58,7 @@ export default function QuickQuestions() {
           {questions.map(({ label, text }) => (
             <a
               key={label}
-              href={`https://wa.me/${WA_PHONE}?text=${encodeURIComponent(text)}`}
+              href={makeWAMessage(text)}
               target="_blank"
               rel="noopener noreferrer"
               role="listitem"

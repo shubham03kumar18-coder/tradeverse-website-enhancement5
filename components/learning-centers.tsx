@@ -1,6 +1,6 @@
 import Link from "next/link"
 import { BookOpen, BarChart2, Brain, Shield, Library, Search, Users, ArrowRight, MessageCircle } from "lucide-react"
-import { WA_BASE, WA_PHONE } from "@/lib/constants"
+import { WA_BASE, makeWAMessage } from "@/lib/constants"
 
 const centers = [
   {
@@ -120,7 +120,7 @@ export default function LearningCenters() {
                   Explore Center
                 </Link>
                 <a
-                  href={`https://wa.me/${WA_PHONE}?text=Hi%20TRADEVERSE%20CITY%2C%20I%20am%20interested%20in%20the%20${encodeURIComponent(center.title)}.%20Please%20share%20more%20details.`}
+                  href={makeWAMessage(`Hi TRADEVERSE CITY, I am interested in the ${center.title}. Please share more details.`)}
                   target="_blank"
                   rel="noopener noreferrer"
                   className="flex-1 flex items-center justify-center gap-1.5 text-xs font-bold text-muted-foreground hover:text-gold transition-colors duration-150 py-1.5"
