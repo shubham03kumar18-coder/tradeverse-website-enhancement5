@@ -4,7 +4,7 @@ import { useEffect } from "react"
 import { X, MessageCircle, Send, Clock, CheckCircle } from "lucide-react"
 
 const PHONE = "919318336747"
-const TG_LINK = `https://t.me/+${PHONE}`
+const TG_LINK = "https://t.me/tradeversecitybharat"
 
 export interface CourseDetail {
   title: string
@@ -36,12 +36,9 @@ export default function CourseModal({ course, onClose }: CourseModalProps) {
   }, [onClose])
 
   const AUTO_MSG = `Hi%20TRADEVERSE%20CITY%2C%20I%20want%20to%20start%20learning%20the%20stock%20market%20and%20would%20like%20more%20information%20about%20your%20training%20program.%0A%0A`
-  const waLink = `https://wa.me/${PHONE}?text=${AUTO_MSG}${course.waText}`
+  const waLink = `https://wa.me/919315382010?text=${AUTO_MSG}${course.waText}`
 
-  const tgAskText = encodeURIComponent(
-    `Hi TRADEVERSE CITY, I want to start learning the stock market and would like more information about your training program.\n\nI'm interested in the "${course.title}" course. Can you share more details?`
-  )
-  const tgLink = `${TG_LINK}?start=${tgAskText}`
+  const tgLink = TG_LINK
 
   return (
     <div

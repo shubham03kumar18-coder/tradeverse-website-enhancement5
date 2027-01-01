@@ -4,7 +4,7 @@ import { useEffect, useState } from "react"
 import { X, MessageCircle, Send } from "lucide-react"
 
 const PHONE = "919318336747"
-const TG_LINK = `https://t.me/+${PHONE}`
+const TG_LINK = "https://t.me/tradeversecitybharat"
 
 export default function ExitIntentPopup() {
   const [visible, setVisible] = useState(false)
@@ -66,7 +66,7 @@ export default function ExitIntentPopup() {
     }
     setPhoneError("")
     const msg = `Hi TRADEVERSE CITY, I want to start learning the stock market and would like more information about your training program.\n\nI want a FREE callback for course guidance. My number is ${phone.trim()}. Please call me.`
-    window.open(`https://wa.me/${PHONE}?text=${encodeURIComponent(msg)}`, "_blank")
+    window.open(`https://wa.me/919315382010?text=${encodeURIComponent(msg)}`, "_blank")
     close()
   }
 

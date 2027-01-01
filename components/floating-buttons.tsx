@@ -4,9 +4,9 @@ import { useState } from "react"
 
 const PHONE = "919318336747"
 
-const WA_FLOAT = `https://wa.me/${PHONE}?text=Hi%20TRADEVERSE%20CITY%2C%20I%20want%20to%20start%20learning%20the%20stock%20market%20and%20would%20like%20more%20information%20about%20your%20training%20program.`
-const TG_FLOAT = `https://t.me/+${PHONE}`
-const IG_FLOAT = "https://instagram.com/TRADEVERSE_CITY"
+const WA_FLOAT = `https://wa.me/919315382010?text=Hi%20TRADEVERSE%20CITY%2C%20I%20want%20to%20start%20learning%20the%20stock%20market%20and%20would%20like%20more%20information%20about%20your%20training%20program.`
+const TG_FLOAT = "https://t.me/tradeversecitybharat"
+const IG_FLOAT = "https://www.instagram.com/tradeverse_city_/"
 
 // WhatsApp SVG icon
 function WhatsAppIcon() {

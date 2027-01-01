@@ -48,7 +48,7 @@ export default function LeadCaptureForm() {
 
     const selectedCourse = course === courseOptions[0] ? "Not specified" : course
     const msg = `Hi TRADEVERSE CITY, I want to start learning the stock market and would like more information about your training program.\n\nMy name is ${name.trim()} and my number is ${phone.trim()}.\nI'm interested in: ${selectedCourse}.\nPlease share complete details, fees & next batch date.`
-    window.open(`https://wa.me/${PHONE}?text=${encodeURIComponent(msg)}`, "_blank")
+    window.open(`https://wa.me/919315382010?text=${encodeURIComponent(msg)}`, "_blank")
   }
 
   return (

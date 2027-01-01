@@ -2,7 +2,7 @@ import Link from "next/link"
 import { BookOpen, BarChart2, Brain, Shield, Library, Search, Users, ArrowRight, MessageCircle } from "lucide-react"
 
 const PHONE = "919318336747"
-const WA_ALL = `https://wa.me/${PHONE}?text=Hi%20TRADEVERSE%20CITY%2C%20I%20want%20to%20start%20learning%20the%20stock%20market%20and%20would%20like%20more%20information%20about%20your%20training%20program.`
+const WA_ALL = `https://wa.me/919315382010?text=Hi%20TRADEVERSE%20CITY%2C%20I%20want%20to%20start%20learning%20the%20stock%20market%20and%20would%20like%20more%20information%20about%20your%20training%20program.`
 
 const centers = [
   {
@@ -122,7 +122,7 @@ export default function LearningCenters() {
                   Explore Center
                 </Link>
                 <a
-                  href={`https://wa.me/${PHONE}?text=Hi%20TRADEVERSE%20CITY%2C%20I%20am%20interested%20in%20the%20${encodeURIComponent(center.title)}.%20Please%20share%20more%20details.`}
+                  href={`https://wa.me/919315382010?text=Hi%20TRADEVERSE%20CITY%2C%20I%20am%20interested%20in%20the%20${encodeURIComponent(center.title)}.%20Please%20share%20more%20details.`}
                   target="_blank"
                   rel="noopener noreferrer"
                   className="flex-1 flex items-center justify-center gap-1.5 text-xs font-bold text-muted-foreground hover:text-gold transition-colors duration-150 py-1.5"

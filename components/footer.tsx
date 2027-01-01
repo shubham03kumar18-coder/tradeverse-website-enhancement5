@@ -4,9 +4,9 @@ import { MessageCircle, Send, AtSign, Phone, MapPin } from "lucide-react"
 
 const PHONE = "919318336747"
 const PHONE_DISPLAY = "+91 93183 36747"
-const WA_CTA = `https://wa.me/${PHONE}?text=Hi%20TRADEVERSE%20CITY%2C%20I%20want%20to%20start%20learning%20the%20stock%20market%20and%20would%20like%20more%20information%20about%20your%20training%20program.`
-const TG_LINK = `https://t.me/+${PHONE}`
-const IG_LINK = "https://instagram.com/TRADEVERSE_CITY"
+const WA_CTA = `https://wa.me/919315382010?text=Hi%20TRADEVERSE%20CITY%2C%20I%20want%20to%20start%20learning%20the%20stock%20market%20and%20would%20like%20more%20information%20about%20your%20training%20program.`
+const TG_LINK = "https://t.me/tradeversecitybharat"
+const IG_LINK = "https://www.instagram.com/tradeverse_city_/"
 const TEL_LINK = `tel:+${PHONE}`
 
 const learningLinks = [
