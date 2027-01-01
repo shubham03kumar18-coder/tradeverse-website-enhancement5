@@ -1,5 +1,5 @@
-export const PHONE = "919318336747"
-export const PHONE_DISPLAY = "+91 93183 36747"
+export const PHONE = "919315382010"
+export const PHONE_DISPLAY = "+91 93153 82010"
 export const TEL_LINK = `tel:+${PHONE}`
 
 export const WA_PHONE = "919315382010"

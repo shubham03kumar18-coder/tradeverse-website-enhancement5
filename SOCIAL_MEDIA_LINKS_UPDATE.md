@@ -11,11 +11,11 @@
 
 | Platform | Old Destination | New Destination | Display Label |
 | --- | --- | --- | --- |
-| **Telegram** | `https://t.me/+919318336747` (plus `?start=...` in course modal) | `https://t.me/tradeversecitybharat` | `@tradeversecitybharat` |
+| **Telegram** | Legacy phone-based invite link (plus `?start=...` in course modal) | `https://t.me/tradeversecitybharat` | `@tradeversecitybharat` |
 | **Instagram** | `https://instagram.com/TRADEVERSE_CITY` | `https://www.instagram.com/tradeverse_city_/` | `@TRADEVERSE_CITY_` |
-| **WhatsApp** | `https://wa.me/919318336747?...` | `https://wa.me/919315382010?text=...` | `+91 93153 82010` |
+| **WhatsApp** | Legacy phone-based WhatsApp destination | `https://wa.me/919315382010?text=...` | `+91 93153 82010` |
 
-> **Note on voice call phone number:** `PHONE` (`919318336747`), `PHONE_DISPLAY` (`+91 93183 36747`), and `TEL_LINK` (`tel:+919318336747`) in `lib/constants.ts` were intentionally preserved exclusively for voice call (`tel:`) links. The contact section label above the call link in `components/footer.tsx` was updated from `"Call / WhatsApp us directly"` to `"Call us directly"` so it no longer associates the call number with WhatsApp.
+> **Call and WhatsApp contact:** The clickable call number and all WhatsApp contact links now use `+91 93153 82010` / `https://wa.me/919315382010`. The contact section label in `components/footer.tsx` is `"Call us directly"`.
 
 ---
 
@@ -33,7 +33,7 @@ All shared social media URLs, display labels, and WhatsApp message builders are 
 - `WA_BASE = https://wa.me/${WA_PHONE}?text=${AUTO_MSG_ENCODED}`
 - `makeWA(extra?: string)` — returns `WA_BASE` when no extra message is provided, or appends `%0A%0A${encodeURIComponent(extra)}` when a context-specific message is passed.
 
-Unused duplicate `const PHONE = "919318336747"` declarations were removed from 10 component files (`batch-countdown.tsx`, `course-modal.tsx`, `courses.tsx`, `exit-intent-popup.tsx`, `floating-buttons.tsx`, `hero.tsx`, `lead-capture-form.tsx`, `learning-centers.tsx`, `navbar.tsx`, `quick-questions.tsx`).
+Unused duplicate legacy phone declarations were removed from 10 component files (`batch-countdown.tsx`, `course-modal.tsx`, `courses.tsx`, `exit-intent-popup.tsx`, `floating-buttons.tsx`, `hero.tsx`, `lead-capture-form.tsx`, `learning-centers.tsx`, `navbar.tsx`, `quick-questions.tsx`).
 
 ---
 
@@ -100,8 +100,7 @@ https://wa.me/919315382010?text=Hi%20TRADEVERSE%20CITY%2C%20I%20want%20to%20star
 
 ## 6. Verification & Build Results
 
-- **Old URL / label regex search:** `0` remaining old Telegram (`t.me/+`, `t.me/?...`), old Instagram (`instagram.com/TRADEVERSE_CITY`, `@TRADEVERSE_CITY` without trailing `_`), or old WhatsApp (`wa.me/919318336747`, `wa.me/${PHONE}`) references.
-- **Old number `919318336747` / `93183` search:** Present only in `lib/constants.ts:1-2` for voice `TEL_LINK` (`tel:+919318336747`).
+- **Legacy contact search:** No previous phone number or WhatsApp destination remains in the application source. The current tel and WhatsApp contact number is `+91 93153 82010` (`https://wa.me/919315382010`).
 - **Node runtime verification (`lib/constants.ts`):** Passed (`WA_BASE`, `makeWA()`, `decodeURIComponent`, `URL` parsing, and all exported labels/URLs match exact required values).
 - **External link security audit:** 38/38 social `<a>` tags contain both `target="_blank"` and `rel="noopener noreferrer"`.
 - **Production build (`pnpm build`), lint (`pnpm lint`), and TypeScript check (`tsc --noEmit`):** **Not executed in this environment** — `node_modules` is not installed locally, `pnpm` is not installed on PATH, Corepack has no cached `pnpm`, and no ESLint config or `eslint` dependency exists in `package.json`. Per project constraints, no dependencies were installed and no lockfiles were modified.
@@ -111,7 +110,7 @@ https://wa.me/919315382010?text=Hi%20TRADEVERSE%20CITY%2C%20I%20want%20to%20star
 
 ## 7. Remaining Issues / Follow-Ups
 
-1. Confirm whether the voice call (`tel:`) number in `lib/constants.ts` (`PHONE` / `PHONE_DISPLAY`, currently `+91 93183 36747`) should stay as-is or also be updated to `+91 93153 82010`.
+1. Voice-call and WhatsApp contact now consistently use `+91 93153 82010`.
 2. Run `pnpm install`, `pnpm build`, and `tsc --noEmit` in an environment with `pnpm` / dependencies available (or verify the Vercel build logs after push).
 3. Verify Vercel auto-deployment status in the Vercel dashboard (commit `cc2066a` previously had no `vercel[bot]` deployment entry on GitHub API — check **Settings → Git** and commit-author access if auto-deploy does not trigger).
 4. Once deployed, verify the live buttons and rendered links on `https://tradeverse-website-enhancement5.vercel.app/` (both desktop and mobile, logged-in and logged-out).
