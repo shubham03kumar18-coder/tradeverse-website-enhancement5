@@ -12,7 +12,7 @@ const geistMono = Geist_Mono({
 export const metadata: Metadata = {
   title: 'Tradeverse City | Learn | Plan | Trade | Profit',
   description:
-    'Tradeverse City is India\'s premium stock market education platform. Master Technical Analysis, Trading Psychology, Risk Management and more with 14+ structured courses and 7+ learning centers.',
+    'Tradeverse City is a stock market education platform offering structured courses in technical analysis, trading psychology, risk management, and more.',
   generator: 'v0.app',
   keywords: ['trading', 'stock market', 'technical analysis', 'trading education', 'tradeverse city', 'learn trading'],
   icons: {

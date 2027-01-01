@@ -24,11 +24,11 @@ const credentials = [
 
 const highlights = [
   { icon: <TrendingUp className="w-4 h-4" />, text: "5+ years of active stock market trading experience" },
-  { icon: <BookOpen className="w-4 h-4" />, text: "Trained 10,000+ students across India online & offline" },
+  { icon: <BookOpen className="w-4 h-4" />, text: "Online and in-person learning programs" },
   { icon: <Users className="w-4 h-4" />, text: "Community of traders learning together daily" },
   { icon: <Target className="w-4 h-4" />, text: "Specialised in Technical Analysis & Price Action" },
   { icon: <Shield className="w-4 h-4" />, text: "Proven risk management frameworks taught in every course" },
-  { icon: <CheckCircle2 className="w-4 h-4" />, text: "4.6 ★ rated platform trusted by thousands of traders" },
+  { icon: <CheckCircle2 className="w-4 h-4" />, text: "Practical market education for every learning stage" }
 ]
 
 const values = [
@@ -122,9 +122,7 @@ export default function AboutUs() {
                 <span className="text-foreground font-semibold">Tradeverse City</span> — a place where aspiring traders could learn a structured, honest, and practical approach to the markets.
               </p>
               <p>
-                Today, Tradeverse City has trained{" "}
-                <span className="text-gold font-bold">10,000+ students</span> across India through online and offline programs, covering everything from Candlestick Analysis and Price Action to Risk Management and Trading Psychology. The platform is rated{" "}
-                <span className="text-gold font-bold">4.6 out of 5</span> by its students — a testament to its quality and impact.
+                Today, Tradeverse City offers online and offline learning programs across India, covering topics from Candlestick Analysis and Price Action to Risk Management and Trading Psychology.
               </p>
               <p>
                 Rajeev personally mentors every batch, ensuring that students do not just learn theory but develop the mindset, discipline, and real-world skills to trade confidently in live markets. His philosophy is simple:{" "}
@@ -221,17 +219,17 @@ export default function AboutUs() {
           </div>
         </div>
 
-        {/* Bottom stat strip */}
+        {/* Learning focus */}
         <div className="grid grid-cols-2 sm:grid-cols-4 gap-4 p-6 rounded-2xl border border-border bg-card/40">
           {[
-            { value: "10,000+", label: "Students Trained" },
-            { value: "14+", label: "Structured Courses" },
-            { value: "5+", label: "Years of Experience" },
-            { value: "4.6 ★", label: "Average Student Rating" },
-          ].map((stat) => (
-            <div key={stat.label} className="flex flex-col items-center gap-1 text-center">
-              <span className="text-2xl sm:text-3xl font-extrabold text-gold">{stat.value}</span>
-              <span className="text-[11px] text-muted-foreground font-medium uppercase tracking-wide">{stat.label}</span>
+            { value: "Structured", label: "Course learning" },
+            { value: "Practical", label: "Market application" },
+            { value: "Guided", label: "Mentorship" },
+            { value: "Disciplined", label: "Risk awareness" },
+          ].map((focus) => (
+            <div key={focus.label} className="flex flex-col items-center gap-1 text-center">
+              <span className="text-xl sm:text-2xl font-extrabold text-gold">{focus.value}</span>
+              <span className="text-[11px] text-muted-foreground font-medium uppercase tracking-wide">{focus.label}</span>
             </div>
           ))}
         </div>

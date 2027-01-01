@@ -1,83 +1,27 @@
 "use client"
 
-import { useEffect, useRef, useState } from "react"
+import { useEffect, useState } from "react"
 import { ArrowRight, TrendingUp, BarChart2, Shield, Brain } from "lucide-react"
 import { makeWA } from "@/lib/constants"
 
 const WA_HERO = makeWA("Please guide me which course is best for a beginner.")
 
-// Animated counter hook
-function useCounter(target: number, duration: number = 2000, startOnView: boolean = true) {
-  const [count, setCount] = useState(0)
-  const [started, setStarted] = useState(false)
-  const ref = useRef<HTMLDivElement>(null)
-
-  useEffect(() => {
-    if (!startOnView) return
-    const observer = new IntersectionObserver(
-      ([entry]) => { if (entry.isIntersecting && !started) setStarted(true) },
-      { threshold: 0.3 }
-    )
-    if (ref.current) observer.observe(ref.current)
-    return () => observer.disconnect()
-  }, [started, startOnView])
-
-  useEffect(() => {
-    if (!started) return
-    let start = 0
-    const step = Math.ceil(target / (duration / 16))
-    const timer = setInterval(() => {
-      start += step
-      if (start >= target) {
-        setCount(target)
-        clearInterval(timer)
-      } else {
-        setCount(start)
-      }
-    }, 16)
-    return () => clearInterval(timer)
-  }, [started, target, duration])
-
-  return { count, ref }
-}
-
-function StatCard({
-  value,
-  suffix,
+function FeatureCard({
+  title,
   label,
-  delay,
   icon,
-  isRating,
-  ratingValue,
 }: {
-  value: number
-  suffix: string
+  title: string
   label: string
-  delay: number
   icon: React.ReactNode
-  isRating?: boolean
-  ratingValue?: string
 }) {
-  const { count, ref } = useCounter(value, 2200)
-
   return (
-    <div
-      ref={ref}
-      className="flex flex-col items-center gap-2 px-6 py-5 rounded-2xl border border-border bg-card/60 backdrop-blur-sm card-glow transition-all duration-300 group"
-      style={{ animationDelay: `${delay}ms` }}
-    >
+    <div className="flex flex-col items-center gap-2 px-6 py-5 rounded-2xl border border-border bg-card/60 backdrop-blur-sm card-glow transition-all duration-300 group">
       <div className="text-gold/70 group-hover:text-gold transition-colors duration-300">
         {icon}
       </div>
-      <div className="text-3xl md:text-4xl font-extrabold text-foreground tracking-tight leading-none">
-        {isRating ? (
-          <span className="text-gold">{ratingValue}</span>
-        ) : (
-          <span>
-            <span className="text-gold">{count.toLocaleString()}</span>
-            <span className="text-gold text-2xl">{suffix}</span>
-          </span>
-        )}
+      <div className="text-xl md:text-2xl font-extrabold text-gold tracking-tight leading-none text-center">
+        {title}
       </div>
       <div className="text-xs text-muted-foreground font-medium text-center tracking-wide uppercase">
         {label}
@@ -219,13 +163,13 @@ export default function Hero() {
           </a>
         </div>
 
-        {/* Stats Section */}
-        <div className="w-full max-w-4xl mx-auto" role="region" aria-label="Platform statistics">
+        {/* Learning areas */}
+        <div className="w-full max-w-4xl mx-auto" role="region" aria-label="Learning areas">
           <div className="grid grid-cols-2 md:grid-cols-4 gap-4">
-            <StatCard value={10000} suffix="+" label="Students Trained" delay={0} icon={<TrendingUp className="w-5 h-5" />} />
-            <StatCard value={14} suffix="+" label="Structured Courses" delay={150} icon={<BarChart2 className="w-5 h-5" />} />
-            <StatCard value={7} suffix="+" label="Learning Centers" delay={300} icon={<Shield className="w-5 h-5" />} />
-            <StatCard value={5} suffix="★" label="Student Rating · 4.6" delay={450} icon={<Brain className="w-5 h-5" />} isRating ratingValue="4.6 ★" />
+            <FeatureCard title="Learn" label="Structured courses" icon={<TrendingUp className="w-5 h-5" />} />
+            <FeatureCard title="Explore" label="Learning centers" icon={<BarChart2 className="w-5 h-5" />} />
+            <FeatureCard title="Practice" label="Market fundamentals" icon={<Shield className="w-5 h-5" />} />
+            <FeatureCard title="Plan" label="Risk management" icon={<Brain className="w-5 h-5" />} />
           </div>
         </div>
       </div>

@@ -37,7 +37,7 @@ export default function FloatingButtons() {
 
   return (
     <div
-      className="fixed bottom-6 right-4 sm:right-6 z-[9999] flex flex-col items-end gap-3"
+      className="relative z-40 flex items-center justify-center gap-3 py-6 md:fixed md:bottom-6 md:right-6 md:flex-col md:items-end md:gap-3 md:py-0"
       role="complementary"
       aria-label="Quick contact buttons"
     >
@@ -55,7 +55,7 @@ export default function FloatingButtons() {
           aria-label="Follow us on Instagram"
           onMouseEnter={() => setIgTooltip(true)}
           onMouseLeave={() => setIgTooltip(false)}
-          className="flex items-center justify-center w-14 h-14 rounded-full shadow-2xl transition-all duration-200 hover:scale-110 active:scale-95"
+          className="flex size-11 items-center justify-center rounded-full shadow-2xl transition-all duration-200 hover:scale-110 active:scale-95 md:size-14"
           style={{
             background: "linear-gradient(135deg, #833ab4 0%, #fd1d1d 50%, #fcb045 100%)",
             boxShadow: "0 4px 20px rgba(131,58,180,0.4)",
@@ -79,7 +79,7 @@ export default function FloatingButtons() {
           aria-label="Join our Telegram community"
           onMouseEnter={() => setTgTooltip(true)}
           onMouseLeave={() => setTgTooltip(false)}
-          className="flex items-center justify-center w-14 h-14 rounded-full shadow-2xl transition-all duration-200 hover:scale-110 active:scale-95"
+          className="flex size-11 items-center justify-center rounded-full shadow-2xl transition-all duration-200 hover:scale-110 active:scale-95 md:size-14"
           style={{
             background: "#229ED9",
             boxShadow: "0 4px 20px rgba(34,158,217,0.4)",

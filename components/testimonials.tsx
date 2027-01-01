@@ -83,7 +83,7 @@ export default function Testimonials() {
                   </svg>
                 ))}
               </div>
-              <p className="text-xs text-muted-foreground font-medium">10,000+ Students Trained</p>
+              <p className="text-xs text-muted-foreground font-medium">Student feedback</p>
             </div>
           </div>
         </div>

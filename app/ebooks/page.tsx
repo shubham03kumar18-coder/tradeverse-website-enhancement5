@@ -2,6 +2,7 @@ import Link from "next/link"
 import Image from "next/image"
 import { createClient } from "@/lib/supabase/server"
 import type { Ebook } from "@/lib/types"
+import { getUniqueEbookTags } from "@/lib/ebooks"
 import { BookOpen, Tag, Star, ArrowRight } from "lucide-react"
 import NavbarWrapper from "@/components/navbar-wrapper"
 
@@ -58,6 +59,8 @@ export default async function EbooksPage() {
 }
 
 function EbookCard({ book }: { book: Ebook }) {
+  const tags = getUniqueEbookTags(book.tags)
+
   return (
     <Link
       href={`/ebooks/${book.slug}`}
@@ -97,9 +100,9 @@ function EbookCard({ book }: { book: Ebook }) {
         )}
 
         {/* Tags */}
-        {book.tags.length > 0 && (
+        {tags.length > 0 && (
           <div className="flex flex-wrap gap-1 mb-4">
-            {book.tags.slice(0, 3).map((tag) => (
+            {tags.slice(0, 3).map((tag) => (
               <span key={tag} className="flex items-center gap-1 text-[10px] text-muted-foreground bg-muted px-2 py-0.5 rounded-full">
                 <Tag className="w-2.5 h-2.5" /> {tag}
               </span>

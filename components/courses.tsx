@@ -160,7 +160,7 @@ export default function Courses() {
       id="courses"
       className="relative py-20 md:py-28 px-4 sm:px-6 lg:px-8 overflow-hidden scroll-mt-40"
       style={{ background: "oklch(0.10 0 0)" }}
-      aria-label="14 In-Depth Trading Courses"
+      aria-label="Trading Courses"
     >
       <div
         className="absolute top-0 left-1/2 -translate-x-1/2 w-96 h-px"
@@ -174,7 +174,7 @@ export default function Courses() {
             Structured Curriculum
           </span>
           <h2 className="text-3xl sm:text-4xl md:text-5xl font-extrabold text-foreground text-balance mb-4">
-            14 In-Depth Trading Courses
+            Explore Trading Courses
           </h2>
           <p className="text-muted-foreground max-w-2xl mx-auto text-base leading-relaxed text-pretty">
             From foundational concepts to advanced strategies — click any course to see full details and enroll.
@@ -230,7 +230,7 @@ export default function Courses() {
             rel="noopener noreferrer"
             className="inline-flex items-center gap-2 px-8 py-3.5 bg-gold text-background font-bold rounded-xl hover:opacity-90 transition-all duration-200 shadow-lg shadow-gold/25 text-sm"
           >
-            View All 14 Courses
+            Ask About All Courses
             <ArrowRight className="w-4 h-4" />
           </a>
         </div>

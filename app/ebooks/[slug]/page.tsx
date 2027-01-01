@@ -6,6 +6,7 @@ import Footer from "@/components/footer"
 import { BookOpen, ArrowRight, Tag } from "lucide-react"
 import { notFound } from "next/navigation"
 import BuyButton from "@/components/buy-button"
+import { getUniqueEbookTags } from "@/lib/ebooks"
 
 interface Props {
   params: Promise<{ slug: string }>
@@ -44,6 +45,8 @@ export default async function EbookDetailPage({ params }: Props) {
   ])
 
   if (!ebook) notFound()
+
+  const ebookTags = getUniqueEbookTags(ebook.tags)
 
   // Check if user has purchased
   let isPurchased = false
@@ -112,7 +115,7 @@ export default async function EbookDetailPage({ params }: Props) {
                     <p className="text-xs text-muted-foreground">{ebook.page_count} pages</p>
                   )}
                   <div className="flex flex-wrap gap-1.5">
-                    {ebook.tags?.map((tag: string) => (
+                    {ebookTags.map((tag) => (
                       <span key={tag} className="px-2 py-0.5 bg-muted rounded-full text-xs text-muted-foreground flex items-center gap-1">
                         <Tag className="w-2.5 h-2.5" />
                         {tag}

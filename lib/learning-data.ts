@@ -104,7 +104,7 @@ export const LEARNING_HUBS_DATA: LearningHub[] = [
       { q: "Which indicators should a beginner focus on first?", a: "We recommend starting with Moving Averages, RSI, and basic candlestick patterns before moving to more complex indicators." },
       { q: "Do I need expensive software for technical analysis?", a: "No. We teach using freely available platforms like TradingView, which is sufficient for all levels of technical analysis." },
       { q: "How much time per day should I spend on chart analysis?", a: "For beginners, 30-60 minutes of daily chart study is recommended. Consistency matters more than duration." },
-      { q: "Can technical analysis work in Indian markets?", a: "Yes. Indian markets including NSE equities, F&O, and commodity markets respond well to technical analysis, as proven by thousands of traders trained at Tradeverse City." },
+      { q: "Can technical analysis work in Indian markets?", a: "Tradeverse City’s curriculum covers technical analysis concepts for Indian equities, futures and options, and commodity markets." }
     ],
   },
   {

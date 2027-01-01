@@ -1,6 +1,6 @@
 "use client"
 
-import { useEffect, useState } from "react"
+import { useState } from "react"
 import { X, MessageCircle, Send } from "lucide-react"
 import { TG_LINK, makeWA } from "@/lib/constants"
 
@@ -8,52 +8,8 @@ export default function ExitIntentPopup() {
   const [visible, setVisible] = useState(false)
   const [phone, setPhone] = useState("")
   const [phoneError, setPhoneError] = useState("")
-  const [dismissed, setDismissed] = useState(false)
-
-  useEffect(() => {
-    // Don't show if already shown this session
-    if (typeof window !== "undefined" && sessionStorage.getItem("popupShown")) return
-
-    let fallbackTimer: ReturnType<typeof setTimeout>
-
-    function showPopup() {
-      if (dismissed) return
-      setVisible(true)
-      sessionStorage.setItem("popupShown", "1")
-    }
-
-    function handleMouseLeave(e: MouseEvent) {
-      if (e.clientY <= 0) {
-        showPopup()
-        document.removeEventListener("mouseleave", handleMouseLeave)
-        clearTimeout(fallbackTimer)
-      }
-    }
-
-    document.addEventListener("mouseleave", handleMouseLeave)
-    fallbackTimer = setTimeout(() => {
-      document.removeEventListener("mouseleave", handleMouseLeave)
-      showPopup()
-    }, 15000)
-
-    return () => {
-      document.removeEventListener("mouseleave", handleMouseLeave)
-      clearTimeout(fallbackTimer)
-    }
-  }, [dismissed])
-
-  useEffect(() => {
-    const handler = (e: KeyboardEvent) => {
-      if (e.key === "Escape" && visible) close()
-    }
-    document.addEventListener("keydown", handler)
-    return () => document.removeEventListener("keydown", handler)
-  }, [visible])
-
   function close() {
     setVisible(false)
-    setDismissed(true)
-    sessionStorage.setItem("popupShown", "1")
   }
 
   function handleCallback() {
@@ -71,7 +27,19 @@ export default function ExitIntentPopup() {
     close()
   }
 
-  if (!visible) return null
+  if (!visible) {
+    return (
+      <div className="bg-background px-4 py-3 text-center">
+        <button
+          type="button"
+          onClick={() => setVisible(true)}
+          className="text-sm font-semibold text-gold underline-offset-4 transition-colors hover:text-foreground hover:underline"
+        >
+          Request a free callback
+        </button>
+      </div>
+    )
+  }
 
   return (
     <div
@@ -94,6 +62,7 @@ export default function ExitIntentPopup() {
       >
         {/* Close */}
         <button
+          type="button"
           onClick={close}
           aria-label="Close popup"
           className="absolute top-4 right-4 w-8 h-8 rounded-lg flex items-center justify-center border border-border text-muted-foreground hover:text-foreground hover:border-gold/50 transition-all duration-150"
@@ -101,17 +70,12 @@ export default function ExitIntentPopup() {
           <X className="w-4 h-4" />
         </button>
 
-        {/* Gift icon */}
-        <span className="text-5xl" role="img" aria-label="Gift">
-          🎁
-        </span>
-
         <div>
           <h2 id="exit-popup-title" className="text-xl sm:text-2xl font-extrabold text-foreground mb-2 text-balance">
-            Wait! Get FREE Course Guidance
+            Request a free callback
           </h2>
           <p className="text-sm text-muted-foreground leading-relaxed text-pretty">
-            Talk to our expert before you go — completely free, no obligations
+            We&apos;ll prepare a callback request in WhatsApp for you to review and send.
           </p>
         </div>
 
@@ -136,24 +100,19 @@ export default function ExitIntentPopup() {
         </div>
 
         {/* CTA button */}
-        <div
-          role="button"
-          tabIndex={0}
+        <button
+          type="button"
           onClick={handleCallback}
-          onKeyDown={(e) => { if (e.key === "Enter" || e.key === " ") handleCallback() }}
-          className="w-full flex items-center justify-center gap-2.5 px-6 py-3.5 rounded-xl font-black text-sm uppercase tracking-wide cursor-pointer transition-all duration-200 hover:opacity-90 hover:scale-[1.02] shadow-lg select-none"
+          className="w-full flex items-center justify-center gap-2.5 px-6 py-3.5 rounded-xl font-black text-sm uppercase tracking-wide transition-all duration-200 hover:opacity-90 hover:scale-[1.02] shadow-lg"
           style={{ background: "#25D366", color: "#fff", boxShadow: "0 4px 20px rgba(37,211,102,0.30)" }}
-          aria-label="Get free callback on WhatsApp"
         >
           <MessageCircle className="w-4 h-4" />
-          Get FREE Callback on WhatsApp
-        </div>
+          Continue to WhatsApp
+        </button>
 
         {/* Telegram link */}
         <p className="text-xs text-muted-foreground">
-          Or join{" "}
-          <span className="text-gold font-bold">10,000+</span>{" "}
-          learners on{" "}
+          Join our learning community on{" "}
           <a
             href={TG_LINK}
             target="_blank"
