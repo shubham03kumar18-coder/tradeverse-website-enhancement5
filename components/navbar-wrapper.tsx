@@ -1,7 +1,11 @@
-import { createClient } from "@/lib/supabase/server"
+import { createClient, isSupabaseConfigured } from "@/lib/supabase/server"
 import NavbarClient from "./navbar"
 
 export default async function Navbar() {
+  if (!isSupabaseConfigured()) {
+    return <NavbarClient user={null} isAdmin={false} />
+  }
+
   const supabase = await createClient()
   const { data: { user } } = await supabase.auth.getUser()
 
