@@ -2,9 +2,9 @@
 
 import { useEffect, useRef, useState } from "react"
 import { ArrowRight, TrendingUp, BarChart2, Shield, Brain } from "lucide-react"
+import { makeWA } from "@/lib/constants"
 
-const PHONE = "919318336747"
-const WA_HERO = `https://wa.me/919315382010?text=Hi%20TRADEVERSE%20CITY%2C%20I%20want%20to%20start%20learning%20the%20stock%20market%20and%20would%20like%20more%20information%20about%20your%20training%20program.%0A%0APlease%20guide%20me%20which%20course%20is%20best%20for%20a%20beginner.`
+const WA_HERO = makeWA("Please guide me which course is best for a beginner.")
 
 // Animated counter hook
 function useCounter(target: number, duration: number = 2000, startOnView: boolean = true) {

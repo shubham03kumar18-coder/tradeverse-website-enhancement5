@@ -2,8 +2,7 @@
 
 import { useState } from "react"
 import { MessageCircle, Lock, Phone, GraduationCap } from "lucide-react"
-
-const PHONE = "919318336747"
+import { makeWA } from "@/lib/constants"
 
 const courseOptions = [
   "Select a Course...",
@@ -47,8 +46,11 @@ export default function LeadCaptureForm() {
     if (!valid) return
 
     const selectedCourse = course === courseOptions[0] ? "Not specified" : course
-    const msg = `Hi TRADEVERSE CITY, I want to start learning the stock market and would like more information about your training program.\n\nMy name is ${name.trim()} and my number is ${phone.trim()}.\nI'm interested in: ${selectedCourse}.\nPlease share complete details, fees & next batch date.`
-    window.open(`https://wa.me/919315382010?text=${encodeURIComponent(msg)}`, "_blank")
+    window.open(
+      makeWA(`My name is ${name.trim()} and my number is ${phone.trim()}.\nI'm interested in: ${selectedCourse}.\nPlease share complete details, fees & next batch date.`),
+      "_blank",
+      "noopener,noreferrer"
+    )
   }
 
   return (

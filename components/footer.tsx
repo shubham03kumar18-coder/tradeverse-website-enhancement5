@@ -1,13 +1,16 @@
 import Link from "next/link"
 import Image from "next/image"
 import { MessageCircle, Send, AtSign, Phone, MapPin } from "lucide-react"
-
-const PHONE = "919318336747"
-const PHONE_DISPLAY = "+91 93183 36747"
-const WA_CTA = `https://wa.me/919315382010?text=Hi%20TRADEVERSE%20CITY%2C%20I%20want%20to%20start%20learning%20the%20stock%20market%20and%20would%20like%20more%20information%20about%20your%20training%20program.`
-const TG_LINK = "https://t.me/tradeversecitybharat"
-const IG_LINK = "https://www.instagram.com/tradeverse_city_/"
-const TEL_LINK = `tel:+${PHONE}`
+import {
+  PHONE_DISPLAY,
+  TEL_LINK,
+  WA_PHONE_DISPLAY,
+  WA_BASE,
+  TG_HANDLE,
+  TG_LINK,
+  IG_HANDLE,
+  IG_LINK,
+} from "@/lib/constants"
 
 const learningLinks = [
   { label: "Beginner Hub", href: "/learning/beginner-hub" },
@@ -79,7 +82,7 @@ export default function Footer() {
               aria-label="Call Tradeverse City"
             >
               <Phone className="w-5 h-5" />
-              +91 93183 36747
+              {PHONE_DISPLAY}
             </a>
           </div>
 
@@ -87,7 +90,7 @@ export default function Footer() {
           <div className="grid grid-cols-1 sm:grid-cols-3 gap-4 mb-10">
             {/* WhatsApp */}
             <a
-              href={WA_CTA}
+              href={WA_BASE}
               target="_blank"
               rel="noopener noreferrer"
               className="group flex flex-col items-center gap-3 p-6 rounded-2xl border border-border hover:border-green-500/50 transition-all duration-200 hover:shadow-[0_8px_30px_rgba(37,211,102,0.15)] hover:-translate-y-0.5 bg-card"
@@ -104,7 +107,7 @@ export default function Footer() {
                 <p className="text-xs text-muted-foreground leading-relaxed">
                   Chat with us instantly for course info, fees & batch schedules
                 </p>
-                <p className="text-xs font-semibold mt-2" style={{ color: "#25D366" }}>+91 93183 36747</p>
+                <p className="text-xs font-semibold mt-2" style={{ color: "#25D366" }}>{WA_PHONE_DISPLAY}</p>
               </div>
               <span
                 className="mt-auto inline-flex items-center gap-1.5 text-xs font-bold px-4 py-2 rounded-lg transition-opacity duration-200 group-hover:opacity-90"
@@ -134,7 +137,7 @@ export default function Footer() {
                 <p className="text-xs text-muted-foreground leading-relaxed">
                   Join our Telegram channel for daily market updates & tips
                 </p>
-                <p className="text-xs font-semibold mt-2" style={{ color: "#229ED9" }}>+91 93183 36747</p>
+                <p className="text-xs font-semibold mt-2" style={{ color: "#229ED9" }}>{TG_HANDLE}</p>
               </div>
               <span
                 className="mt-auto inline-flex items-center gap-1.5 text-xs font-bold px-4 py-2 rounded-lg transition-opacity duration-200 group-hover:opacity-90"
@@ -167,7 +170,7 @@ export default function Footer() {
                 <p className="text-xs text-muted-foreground leading-relaxed">
                   Follow us for trading insights, charts & success stories
                 </p>
-                <p className="text-xs font-semibold mt-2 text-pink-400">@TRADEVERSE_CITY</p>
+                <p className="text-xs font-semibold mt-2 text-pink-400">{IG_HANDLE}</p>
               </div>
               <span
                 className="mt-auto inline-flex items-center gap-1.5 text-xs font-bold px-4 py-2 rounded-lg transition-opacity duration-200 group-hover:opacity-90 text-white"
@@ -186,9 +189,9 @@ export default function Footer() {
                 <Phone className="w-5 h-5 text-gold" aria-hidden="true" />
               </div>
               <div>
-                <p className="text-xs text-muted-foreground font-medium">Call / WhatsApp us directly</p>
+                <p className="text-xs text-muted-foreground font-medium">Call us directly</p>
                 <a href={TEL_LINK} className="font-bold text-foreground text-lg hover:text-gold transition-colors duration-200">
-                  +91 93183 36747
+                  {PHONE_DISPLAY}
                 </a>
               </div>
             </div>
@@ -231,14 +234,14 @@ export default function Footer() {
               </p>
               <div className="flex flex-col gap-2">
                 <a
-                  href={WA_CTA}
+                  href={WA_BASE}
                   target="_blank"
                   rel="noopener noreferrer"
                   className="inline-flex items-center gap-2 text-xs font-semibold px-4 py-2 rounded-lg border border-border hover:border-gold/40 hover:text-gold transition-all duration-200"
                   style={{ color: "#25D366" }}
                 >
                   <MessageCircle className="w-3.5 h-3.5" />
-                  WhatsApp: {PHONE_DISPLAY}
+                  WhatsApp: {WA_PHONE_DISPLAY}
                 </a>
                 <a
                   href={TG_LINK}
@@ -248,7 +251,7 @@ export default function Footer() {
                   style={{ color: "#229ED9" }}
                 >
                   <Send className="w-3.5 h-3.5" />
-                  Telegram: {PHONE_DISPLAY}
+                  Telegram: {TG_HANDLE}
                 </a>
                 <a
                   href={TEL_LINK}
@@ -311,7 +314,7 @@ export default function Footer() {
                   className="flex items-center gap-2 text-xs text-muted-foreground hover:text-gold transition-colors"
                 >
                   <Send className="w-3.5 h-3.5" />
-                  Telegram Channel
+                  {TG_HANDLE}
                 </a>
                 <a
                   href={IG_LINK}
@@ -320,7 +323,7 @@ export default function Footer() {
                   className="flex items-center gap-2 text-xs text-muted-foreground hover:text-gold transition-colors"
                 >
                   <AtSign className="w-3.5 h-3.5" />
-                  @TRADEVERSE_CITY
+                  {IG_HANDLE}
                 </a>
               </div>
             </div>
@@ -337,7 +340,7 @@ export default function Footer() {
               </a>
               <span aria-hidden="true">|</span>
               <a href={IG_LINK} target="_blank" rel="noopener noreferrer" className="hover:text-gold transition-colors duration-150">
-                @TRADEVERSE_CITY
+                {IG_HANDLE}
               </a>
             </p>
             

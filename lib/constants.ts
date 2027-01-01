@@ -1,13 +1,19 @@
 export const PHONE = "919318336747"
 export const PHONE_DISPLAY = "+91 93183 36747"
 export const TEL_LINK = `tel:+${PHONE}`
+
+export const WA_PHONE = "919315382010"
+export const WA_PHONE_DISPLAY = "+91 93153 82010"
+export const TG_HANDLE = "@tradeversecitybharat"
 export const TG_LINK = "https://t.me/tradeversecitybharat"
+export const IG_HANDLE = "@TRADEVERSE_CITY_"
 export const IG_LINK = "https://www.instagram.com/tradeverse_city_/"
 
-export const AUTO_MSG_ENCODED =
-  "Hi%20TRADEVERSE%20CITY%2C%20I%20want%20to%20start%20learning%20the%20stock%20market%20and%20would%20like%20more%20information%20about%20your%20training%20program."
+export const AUTO_MSG =
+  "Hi TRADEVERSE CITY, I want to start learning the stock market and would like more information about your training program."
+export const AUTO_MSG_ENCODED = encodeURIComponent(AUTO_MSG)
 
-export const WA_BASE = `https://wa.me/919315382010?text=${AUTO_MSG_ENCODED}`
+export const WA_BASE = `https://wa.me/${WA_PHONE}?text=${AUTO_MSG_ENCODED}`
 
 export function makeWA(extra?: string) {
   if (!extra) return WA_BASE

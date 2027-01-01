@@ -3,12 +3,23 @@
 import { useState, useEffect, useRef } from "react"
 import Link from "next/link"
 import Image from "next/image"
-import { Menu, X, ChevronDown, User, BookOpen, ShoppingBag, LogOut, Shield } from "lucide-react"
-import { LEARNING_HUBS, TRADING_COURSES, TEL_LINK, TG_LINK, IG_LINK, makeWA } from "@/lib/constants"
+import { Menu, X, ChevronDown, User, BookOpen, ShoppingBag, LogOut, Shield, Send, AtSign, MessageCircle } from "lucide-react"
+import {
+  LEARNING_HUBS,
+  TRADING_COURSES,
+  PHONE_DISPLAY,
+  TEL_LINK,
+  WA_BASE,
+  WA_PHONE_DISPLAY,
+  TG_HANDLE,
+  TG_LINK,
+  IG_HANDLE,
+  IG_LINK,
+  makeWA,
+} from "@/lib/constants"
 import { createClient } from "@/lib/supabase/client"
 import { useRouter } from "next/navigation"
 
-const PHONE = "919318336747"
 const WA_ENROLL = makeWA("Please share course details and fees.")
 
 const learningLinks = LEARNING_HUBS.map((h) => ({
@@ -163,8 +174,41 @@ export default function NavbarClient({ user, isAdmin }: NavbarClientProps) {
               className="text-xs text-muted-foreground hover:text-gold transition-colors duration-200 font-medium"
               aria-label="Call Tradeverse City"
             >
-              +91 93183 36747
+              {PHONE_DISPLAY}
             </a>
+
+            <div className="flex items-center gap-1.5" aria-label="Social media links">
+              <a
+                href={WA_BASE}
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label={`WhatsApp ${WA_PHONE_DISPLAY}`}
+                title={`WhatsApp: ${WA_PHONE_DISPLAY}`}
+                className="w-8 h-8 rounded-lg border border-border flex items-center justify-center text-muted-foreground hover:text-gold hover:border-gold/50 transition-colors"
+              >
+                <MessageCircle className="w-3.5 h-3.5" aria-hidden="true" />
+              </a>
+              <a
+                href={TG_LINK}
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label={`Telegram ${TG_HANDLE}`}
+                title={`Telegram: ${TG_HANDLE}`}
+                className="w-8 h-8 rounded-lg border border-border flex items-center justify-center text-muted-foreground hover:text-gold hover:border-gold/50 transition-colors"
+              >
+                <Send className="w-3.5 h-3.5" aria-hidden="true" />
+              </a>
+              <a
+                href={IG_LINK}
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label={`Instagram ${IG_HANDLE}`}
+                title={`Instagram: ${IG_HANDLE}`}
+                className="w-8 h-8 rounded-lg border border-border flex items-center justify-center text-muted-foreground hover:text-gold hover:border-gold/50 transition-colors"
+              >
+                <AtSign className="w-3.5 h-3.5" aria-hidden="true" />
+              </a>
+            </div>
 
             {user ? (
               /* User dropdown */
@@ -328,39 +372,54 @@ export default function NavbarClient({ user, isAdmin }: NavbarClientProps) {
                 >
                   Enroll Now
                 </a>
-                <div className="mt-2 pt-3 border-t border-border flex flex-col gap-2">
-                  <a
-                    href={TEL_LINK}
-                    className="px-3 py-2.5 text-sm font-semibold text-muted-foreground hover:text-gold transition-colors text-center border border-border rounded-lg"
-                    onClick={() => setMobileOpen(false)}
-                  >
-                    Call: +91 93183 36747
-                  </a>
-                  <div className="flex gap-2">
-                    <a
-                      href={TG_LINK}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="flex-1 px-3 py-2.5 text-xs font-bold text-center rounded-lg"
-                      style={{ background: "#229ED9", color: "#fff" }}
-                      onClick={() => setMobileOpen(false)}
-                    >
-                      Telegram
-                    </a>
-                    <a
-                      href={IG_LINK}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="flex-1 px-3 py-2.5 text-xs font-bold text-center rounded-lg"
-                      style={{ background: "linear-gradient(135deg,#833ab4,#fd1d1d,#fcb045)", color: "#fff" }}
-                      onClick={() => setMobileOpen(false)}
-                    >
-                      Instagram
-                    </a>
-                  </div>
-                </div>
               </>
             )}
+
+            <div className="mt-2 pt-3 border-t border-border flex flex-col gap-2">
+              <a
+                href={TEL_LINK}
+                className="px-3 py-2.5 text-sm font-semibold text-muted-foreground hover:text-gold transition-colors text-center border border-border rounded-lg"
+                onClick={() => setMobileOpen(false)}
+              >
+                Call: {PHONE_DISPLAY}
+              </a>
+              <a
+                href={WA_BASE}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="px-3 py-2.5 text-xs font-bold text-center rounded-lg inline-flex items-center justify-center gap-1.5"
+                style={{ background: "#25D366", color: "#fff" }}
+                onClick={() => setMobileOpen(false)}
+                aria-label={`WhatsApp ${WA_PHONE_DISPLAY}`}
+              >
+                <MessageCircle className="w-3.5 h-3.5" aria-hidden="true" />
+                WhatsApp
+              </a>
+              <div className="flex gap-2">
+                <a
+                  href={TG_LINK}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="flex-1 px-3 py-2.5 text-xs font-bold text-center rounded-lg"
+                  style={{ background: "#229ED9", color: "#fff" }}
+                  onClick={() => setMobileOpen(false)}
+                  aria-label={`Telegram ${TG_HANDLE}`}
+                >
+                  Telegram
+                </a>
+                <a
+                  href={IG_LINK}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="flex-1 px-3 py-2.5 text-xs font-bold text-center rounded-lg"
+                  style={{ background: "linear-gradient(135deg,#833ab4,#fd1d1d,#fcb045)", color: "#fff" }}
+                  onClick={() => setMobileOpen(false)}
+                  aria-label={`Instagram ${IG_HANDLE}`}
+                >
+                  Instagram
+                </a>
+              </div>
+            </div>
           </nav>
         </div>
       )}

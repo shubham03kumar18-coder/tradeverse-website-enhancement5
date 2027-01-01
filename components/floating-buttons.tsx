@@ -1,12 +1,7 @@
 "use client"
 
 import { useState } from "react"
-
-const PHONE = "919318336747"
-
-const WA_FLOAT = `https://wa.me/919315382010?text=Hi%20TRADEVERSE%20CITY%2C%20I%20want%20to%20start%20learning%20the%20stock%20market%20and%20would%20like%20more%20information%20about%20your%20training%20program.`
-const TG_FLOAT = "https://t.me/tradeversecitybharat"
-const IG_FLOAT = "https://www.instagram.com/tradeverse_city_/"
+import { IG_HANDLE, IG_LINK, TG_LINK, WA_BASE } from "@/lib/constants"
 
 // WhatsApp SVG icon
 function WhatsAppIcon() {
@@ -50,11 +45,11 @@ export default function FloatingButtons() {
       <div className="relative flex items-center">
         {igTooltip && (
           <div className="absolute right-16 bg-card border border-border text-foreground text-xs font-medium px-3 py-1.5 rounded-lg whitespace-nowrap shadow-xl">
-            Follow @TRADEVERSE_CITY
+            Follow {IG_HANDLE}
           </div>
         )}
         <a
-          href={IG_FLOAT}
+          href={IG_LINK}
           target="_blank"
           rel="noopener noreferrer"
           aria-label="Follow us on Instagram"
@@ -78,7 +73,7 @@ export default function FloatingButtons() {
           </div>
         )}
         <a
-          href={TG_FLOAT}
+          href={TG_LINK}
           target="_blank"
           rel="noopener noreferrer"
           aria-label="Join our Telegram community"
@@ -117,7 +112,7 @@ export default function FloatingButtons() {
             1
           </span>
           <a
-            href={WA_FLOAT}
+            href={WA_BASE}
             target="_blank"
             rel="noopener noreferrer"
             aria-label="Chat with us on WhatsApp"

@@ -2,9 +2,7 @@
 
 import { useEffect } from "react"
 import { X, MessageCircle, Send, Clock, CheckCircle } from "lucide-react"
-
-const PHONE = "919318336747"
-const TG_LINK = "https://t.me/tradeversecitybharat"
+import { TG_LINK, WA_BASE } from "@/lib/constants"
 
 export interface CourseDetail {
   title: string
@@ -35,8 +33,7 @@ export default function CourseModal({ course, onClose }: CourseModalProps) {
     }
   }, [onClose])
 
-  const AUTO_MSG = `Hi%20TRADEVERSE%20CITY%2C%20I%20want%20to%20start%20learning%20the%20stock%20market%20and%20would%20like%20more%20information%20about%20your%20training%20program.%0A%0A`
-  const waLink = `https://wa.me/919315382010?text=${AUTO_MSG}${course.waText}`
+  const waLink = `${WA_BASE}%0A%0A${course.waText}`
 
   const tgLink = TG_LINK
 

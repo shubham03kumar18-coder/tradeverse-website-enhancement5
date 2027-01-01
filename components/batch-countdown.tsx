@@ -2,8 +2,11 @@
 
 import { useEffect, useState } from "react"
 
-const PHONE = "919318336747"
-const WA_BATCH = `https://wa.me/919315382010?text=Hi%20TRADEVERSE%20CITY%2C%20I%20want%20to%20start%20learning%20the%20stock%20market%20and%20would%20like%20more%20information%20about%20your%20training%20program.%0A%0AI%20want%20to%20reserve%20my%20seat%20in%20the%20upcoming%20batch.%20Please%20confirm%20availability.`
+import { makeWA } from "@/lib/constants"
+
+const WA_BATCH = makeWA(
+  "I want to reserve my seat in the upcoming batch. Please confirm availability."
+)
 
 function getTargetDate() {
   const d = new Date()
