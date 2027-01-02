@@ -37,7 +37,7 @@ export default function FloatingButtons() {
 
   return (
     <div
-      className="relative z-40 flex items-center justify-center gap-3 py-6 md:fixed md:bottom-6 md:right-6 md:flex-col md:items-end md:gap-3 md:py-0"
+      className="fixed bottom-[max(1rem,env(safe-area-inset-bottom))] right-[max(1rem,env(safe-area-inset-right))] z-40 flex flex-col items-end gap-3 sm:gap-4 md:bottom-[max(1.5rem,env(safe-area-inset-bottom))] md:right-[max(1.5rem,env(safe-area-inset-right))]"
       role="complementary"
       aria-label="Quick contact buttons"
     >
@@ -55,7 +55,7 @@ export default function FloatingButtons() {
           aria-label="Follow us on Instagram"
           onMouseEnter={() => setIgTooltip(true)}
           onMouseLeave={() => setIgTooltip(false)}
-          className="flex size-11 items-center justify-center rounded-full shadow-2xl transition-all duration-200 hover:scale-110 active:scale-95 md:size-14"
+          className="flex size-12 items-center justify-center rounded-full shadow-2xl transition-all duration-200 hover:scale-110 active:scale-95 sm:size-14"
           style={{
             background: "linear-gradient(135deg, #833ab4 0%, #fd1d1d 50%, #fcb045 100%)",
             boxShadow: "0 4px 20px rgba(131,58,180,0.4)",
@@ -79,7 +79,7 @@ export default function FloatingButtons() {
           aria-label="Join our Telegram community"
           onMouseEnter={() => setTgTooltip(true)}
           onMouseLeave={() => setTgTooltip(false)}
-          className="flex size-11 items-center justify-center rounded-full shadow-2xl transition-all duration-200 hover:scale-110 active:scale-95 md:size-14"
+          className="flex size-12 items-center justify-center rounded-full shadow-2xl transition-all duration-200 hover:scale-110 active:scale-95 sm:size-14"
           style={{
             background: "#229ED9",
             boxShadow: "0 4px 20px rgba(34,158,217,0.4)",
@@ -118,7 +118,7 @@ export default function FloatingButtons() {
             aria-label="Chat with us on WhatsApp"
             onMouseEnter={() => setWaTooltip(true)}
             onMouseLeave={() => setWaTooltip(false)}
-            className="relative flex items-center justify-center w-14 h-14 rounded-full shadow-2xl transition-all duration-200 hover:scale-110 active:scale-95"
+            className="relative flex size-12 items-center justify-center rounded-full shadow-2xl transition-all duration-200 hover:scale-110 active:scale-95 sm:size-14"
             style={{
               background: "#25D366",
               boxShadow: "0 4px 24px rgba(37,211,102,0.5)",

@@ -3,22 +3,16 @@
 import { useState, useEffect, useRef } from "react"
 import Link from "next/link"
 import Image from "next/image"
-import { Menu, X, ChevronDown, User, BookOpen, ShoppingBag, LogOut, Shield, Send, AtSign, MessageCircle } from "lucide-react"
+import { Menu, X, ChevronDown, User, BookOpen, ShoppingBag, LogOut, Shield } from "lucide-react"
 import {
   LEARNING_HUBS,
   TRADING_COURSES,
   PHONE_DISPLAY,
   TEL_LINK,
-  WA_BASE,
-  WA_PHONE_DISPLAY,
-  TG_HANDLE,
-  TG_LINK,
-  IG_HANDLE,
-  IG_LINK,
   makeWA,
 } from "@/lib/constants"
 import { createClient } from "@/lib/supabase/client"
-import { useRouter } from "next/navigation"
+import { usePathname, useRouter } from "next/navigation"
 
 const WA_ENROLL = makeWA("Please share course details and fees.")
 
@@ -41,6 +35,7 @@ interface NavbarClientProps {
 
 export default function NavbarClient({ user, isAdmin }: NavbarClientProps) {
   const router = useRouter()
+  const pathname = usePathname()
   const [scrolled, setScrolled] = useState(false)
   const [mobileOpen, setMobileOpen] = useState(false)
   const [learningOpen, setLearningOpen] = useState(false)
@@ -84,10 +79,24 @@ export default function NavbarClient({ user, isAdmin }: NavbarClientProps) {
       }`}
     >
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="flex items-center justify-between h-16 md:h-18">
+        <div className="flex items-center justify-between h-16 lg:h-18">
           {/* Logo */}
-          <Link href="/" className="flex items-center gap-2 group" aria-label="Tradeverse City Home">
-            <div className="relative w-10 h-10 md:w-11 md:h-11 flex-shrink-0">
+          <Link
+            href="/"
+            className="flex items-center gap-2 group"
+            aria-label="Tradeverse City Home"
+            onClick={(event) => {
+              setMobileOpen(false)
+              if (pathname === "/") {
+                event.preventDefault()
+                if (window.location.hash) {
+                  window.history.replaceState(null, "", "/")
+                }
+                window.scrollTo({ top: 0, behavior: "smooth" })
+              }
+            }}
+          >
+            <div className="relative w-10 h-10 lg:w-11 lg:h-11 flex-shrink-0">
               <Image
                 src="/tradeverse-city-logo.png"
                 alt="Tradeverse City Logo"
@@ -103,11 +112,7 @@ export default function NavbarClient({ user, isAdmin }: NavbarClientProps) {
           </Link>
 
           {/* Desktop Nav */}
-          <nav className="hidden md:flex items-center gap-1" aria-label="Main navigation">
-            <Link href="/" className="px-4 py-2 text-sm text-foreground hover:text-gold transition-colors duration-200 font-medium">
-              Home
-            </Link>
-
+          <nav className="hidden xl:flex items-center gap-1 whitespace-nowrap" aria-label="Main navigation">
             {/* Learning Platform Dropdown */}
             <div className="relative" onMouseEnter={() => setLearningOpen(true)} onMouseLeave={() => setLearningOpen(false)}>
               <button
@@ -168,7 +173,7 @@ export default function NavbarClient({ user, isAdmin }: NavbarClientProps) {
           </nav>
 
           {/* Right actions */}
-          <div className="hidden md:flex items-center gap-3">
+          <div className="hidden xl:flex items-center gap-3 whitespace-nowrap">
             <a
               href={TEL_LINK}
               className="text-xs text-muted-foreground hover:text-gold transition-colors duration-200 font-medium"
@@ -176,39 +181,6 @@ export default function NavbarClient({ user, isAdmin }: NavbarClientProps) {
             >
               {PHONE_DISPLAY}
             </a>
-
-            <div className="flex items-center gap-1.5" aria-label="Social media links">
-              <a
-                href={WA_BASE}
-                target="_blank"
-                rel="noopener noreferrer"
-                aria-label={`WhatsApp ${WA_PHONE_DISPLAY}`}
-                title={`WhatsApp: ${WA_PHONE_DISPLAY}`}
-                className="w-8 h-8 rounded-lg border border-border flex items-center justify-center text-muted-foreground hover:text-gold hover:border-gold/50 transition-colors"
-              >
-                <MessageCircle className="w-3.5 h-3.5" aria-hidden="true" />
-              </a>
-              <a
-                href={TG_LINK}
-                target="_blank"
-                rel="noopener noreferrer"
-                aria-label={`Telegram ${TG_HANDLE}`}
-                title={`Telegram: ${TG_HANDLE}`}
-                className="w-8 h-8 rounded-lg border border-border flex items-center justify-center text-muted-foreground hover:text-gold hover:border-gold/50 transition-colors"
-              >
-                <Send className="w-3.5 h-3.5" aria-hidden="true" />
-              </a>
-              <a
-                href={IG_LINK}
-                target="_blank"
-                rel="noopener noreferrer"
-                aria-label={`Instagram ${IG_HANDLE}`}
-                title={`Instagram: ${IG_HANDLE}`}
-                className="w-8 h-8 rounded-lg border border-border flex items-center justify-center text-muted-foreground hover:text-gold hover:border-gold/50 transition-colors"
-              >
-                <AtSign className="w-3.5 h-3.5" aria-hidden="true" />
-              </a>
-            </div>
 
             {user ? (
               /* User dropdown */
@@ -274,7 +246,7 @@ export default function NavbarClient({ user, isAdmin }: NavbarClientProps) {
 
           {/* Mobile Menu Button */}
           <button
-            className="md:hidden p-2 text-foreground hover:text-gold transition-colors"
+            className="xl:hidden p-2 text-foreground hover:text-gold transition-colors"
             onClick={() => setMobileOpen(!mobileOpen)}
             aria-label="Toggle navigation menu"
             aria-expanded={mobileOpen}
@@ -286,11 +258,8 @@ export default function NavbarClient({ user, isAdmin }: NavbarClientProps) {
 
       {/* Mobile Menu */}
       {mobileOpen && (
-        <div className="md:hidden bg-card border-b border-border">
+        <div className="xl:hidden bg-card border-b border-border">
           <nav className="px-4 py-4 flex flex-col gap-1" aria-label="Mobile navigation">
-            <Link href="/" className="px-3 py-2.5 text-sm font-medium text-foreground hover:text-gold transition-colors" onClick={() => setMobileOpen(false)}>
-              Home
-            </Link>
             <Link href="/ebooks" className="px-3 py-2.5 text-sm font-medium text-foreground hover:text-gold transition-colors" onClick={() => setMobileOpen(false)}>
               Ebooks
             </Link>
@@ -383,42 +352,6 @@ export default function NavbarClient({ user, isAdmin }: NavbarClientProps) {
               >
                 Call: {PHONE_DISPLAY}
               </a>
-              <a
-                href={WA_BASE}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="px-3 py-2.5 text-xs font-bold text-center rounded-lg inline-flex items-center justify-center gap-1.5"
-                style={{ background: "#25D366", color: "#fff" }}
-                onClick={() => setMobileOpen(false)}
-                aria-label={`WhatsApp ${WA_PHONE_DISPLAY}`}
-              >
-                <MessageCircle className="w-3.5 h-3.5" aria-hidden="true" />
-                WhatsApp
-              </a>
-              <div className="flex gap-2">
-                <a
-                  href={TG_LINK}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="flex-1 px-3 py-2.5 text-xs font-bold text-center rounded-lg"
-                  style={{ background: "#229ED9", color: "#fff" }}
-                  onClick={() => setMobileOpen(false)}
-                  aria-label={`Telegram ${TG_HANDLE}`}
-                >
-                  Telegram
-                </a>
-                <a
-                  href={IG_LINK}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="flex-1 px-3 py-2.5 text-xs font-bold text-center rounded-lg"
-                  style={{ background: "linear-gradient(135deg,#833ab4,#fd1d1d,#fcb045)", color: "#fff" }}
-                  onClick={() => setMobileOpen(false)}
-                  aria-label={`Instagram ${IG_HANDLE}`}
-                >
-                  Instagram
-                </a>
-              </div>
             </div>
           </nav>
         </div>
