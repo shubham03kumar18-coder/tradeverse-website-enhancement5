@@ -73,6 +73,7 @@ function EbookCard({ book }: { book: Ebook }) {
             src={book.cover_url}
             alt={book.title}
             fill
+            sizes="(min-width: 1024px) 384px, (min-width: 640px) 50vw, 100vw"
             className="object-cover group-hover:scale-105 transition-transform duration-500"
           />
         ) : (

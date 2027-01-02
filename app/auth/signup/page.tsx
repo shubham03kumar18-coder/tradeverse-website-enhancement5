@@ -81,7 +81,7 @@ export default function SignUpPage() {
         <div className="flex justify-center mb-8">
           <Link href="/" className="flex items-center gap-2">
             <div className="relative w-12 h-12">
-              <Image src="/tradeverse-city-logo.png" alt="Tradeverse City" fill className="object-contain rounded-full" />
+              <Image src="/tradeverse-city-logo.png" alt="Tradeverse City" fill sizes="48px" className="object-contain rounded-full" />
             </div>
             <div className="flex flex-col leading-none">
               <span className="font-bold text-foreground text-sm tracking-wide">TRADEVERSE</span>
@@ -153,7 +153,7 @@ export default function SignUpPage() {
                 <button
                   type="button"
                   onClick={() => setShowPw(!showPw)}
-                  className="absolute right-3 top-1/2 -translate-y-1/2 text-muted-foreground hover:text-foreground transition-colors"
+                  className="absolute right-1.5 top-1/2 -translate-y-1/2 p-1.5 text-muted-foreground hover:text-foreground transition-colors"
                   aria-label={showPw ? "Hide password" : "Show password"}
                 >
                   {showPw ? <EyeOff className="w-4 h-4" /> : <Eye className="w-4 h-4" />}

@@ -45,7 +45,7 @@ export default function NavbarClient({ user, isAdmin }: NavbarClientProps) {
 
   useEffect(() => {
     const handleScroll = () => setScrolled(window.scrollY > 20)
-    window.addEventListener("scroll", handleScroll)
+    window.addEventListener("scroll", handleScroll, { passive: true })
     return () => window.removeEventListener("scroll", handleScroll)
   }, [])
 
@@ -84,7 +84,7 @@ export default function NavbarClient({ user, isAdmin }: NavbarClientProps) {
           <Link
             href="/"
             className="flex items-center gap-2 group"
-            aria-label="Tradeverse City Home"
+            aria-label="TRADEVERSE CITY Home"
             onClick={(event) => {
               setMobileOpen(false)
               if (pathname === "/") {
@@ -101,6 +101,7 @@ export default function NavbarClient({ user, isAdmin }: NavbarClientProps) {
                 src="/tradeverse-city-logo.png"
                 alt="Tradeverse City Logo"
                 fill
+                sizes="48px"
                 className="object-contain rounded-full"
                 priority
               />
