@@ -330,7 +330,7 @@ export default function Footer() {
           </div>
 
           {/* Bottom bar */}
-          <div className="border-t border-border pt-6 flex flex-col sm:flex-row items-center justify-between gap-4">
+          <div className="border-t border-border pt-6 flex flex-col sm:flex-row items-center justify-between gap-4 sm:pr-20">
             <p className="text-xs text-muted-foreground">
               &copy; 2025 Tradeverse City. All Rights Reserved.
             </p>
