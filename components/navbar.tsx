@@ -50,7 +50,7 @@ export default function NavbarClient({ user, isAdmin }: NavbarClientProps) {
 
   useEffect(() => {
     const handleScroll = () => setScrolled(window.scrollY > 20)
-    window.addEventListener("scroll", handleScroll)
+    window.addEventListener("scroll", handleScroll, { passive: true })
     return () => window.removeEventListener("scroll", handleScroll)
   }, [])
 
@@ -86,12 +86,13 @@ export default function NavbarClient({ user, isAdmin }: NavbarClientProps) {
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="flex items-center justify-between h-16 md:h-18">
           {/* Logo */}
-          <Link href="/" className="flex items-center gap-2 group" aria-label="Tradeverse City Home">
+          <Link href="/" className="flex items-center gap-2 group" aria-label="TRADEVERSE CITY Home">
             <div className="relative w-10 h-10 md:w-11 md:h-11 flex-shrink-0">
               <Image
                 src="/tradeverse-city-logo.png"
                 alt="Tradeverse City Logo"
                 fill
+                sizes="48px"
                 className="object-contain rounded-full"
                 priority
               />

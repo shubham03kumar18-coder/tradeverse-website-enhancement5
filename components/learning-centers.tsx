@@ -93,7 +93,7 @@ export default function LearningCenters() {
             >
               {/* Tag */}
               <div className="absolute top-4 right-4">
-                <span className="text-[10px] font-semibold tracking-wider uppercase text-gold/60 bg-gold/5 border border-gold/10 px-2.5 py-1 rounded-full">
+                <span className="text-[10px] font-semibold tracking-wider uppercase text-gold/80 bg-gold/5 border border-gold/10 px-2.5 py-1 rounded-full">
                   {center.tag}
                 </span>
               </div>
@@ -114,7 +114,7 @@ export default function LearningCenters() {
                 <Link
                   href={`/learning/${center.slug}`}
                   className="flex-1 flex items-center justify-center gap-1.5 text-xs font-bold text-gold hover:opacity-80 transition-opacity duration-150 py-1.5"
-                  aria-label={`Explore ${center.title}`}
+                  aria-label={`Explore Center: ${center.title}`}
                 >
                   <ArrowRight className="w-3.5 h-3.5" aria-hidden="true" />
                   Explore Center
@@ -124,7 +124,7 @@ export default function LearningCenters() {
                   target="_blank"
                   rel="noopener noreferrer"
                   className="flex-1 flex items-center justify-center gap-1.5 text-xs font-bold text-muted-foreground hover:text-gold transition-colors duration-150 py-1.5"
-                  aria-label={`WhatsApp enquiry about ${center.title}`}
+                  aria-label={`Enquire on WhatsApp about ${center.title}`}
                 >
                   <MessageCircle className="w-3.5 h-3.5" aria-hidden="true" />
                   Enquire

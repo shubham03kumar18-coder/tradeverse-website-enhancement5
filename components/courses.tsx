@@ -202,7 +202,7 @@ export default function Courses() {
                   <button
                     onClick={() => setSelectedCourse(course)}
                     className="flex-1 flex items-center justify-center gap-1.5 text-xs font-semibold text-muted-foreground hover:text-gold transition-colors duration-150 py-1.5"
-                    aria-label={`Quick view ${course.title}`}
+                    aria-label={`Quick View: ${course.title}`}
                   >
                     <ArrowRight className="w-3.5 h-3.5" aria-hidden="true" />
                     Quick View
@@ -211,7 +211,7 @@ export default function Courses() {
                     <Link
                       href={`/courses/${slug}`}
                       className="flex-1 flex items-center justify-center gap-1.5 text-xs font-semibold text-gold hover:opacity-80 transition-opacity duration-150 py-1.5"
-                      aria-label={`Full details for ${course.title}`}
+                      aria-label={`Full Details: ${course.title}`}
                     >
                       <ExternalLink className="w-3.5 h-3.5" aria-hidden="true" />
                       Full Details
