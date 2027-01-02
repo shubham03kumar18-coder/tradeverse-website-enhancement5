@@ -103,6 +103,7 @@ export default function AboutUs() {
                     src="/tradeverse-city-logo.png"
                     alt="Tradeverse City Logo"
                     fill
+                    sizes="48px"
                     className="object-contain rounded-full"
                   />
                 </div>

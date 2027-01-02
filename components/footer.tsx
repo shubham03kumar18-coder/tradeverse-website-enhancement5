@@ -221,6 +221,7 @@ export default function Footer() {
                     src="/tradeverse-city-logo.png"
                     alt="Tradeverse City Logo"
                     fill
+                    sizes="40px"
                     className="object-contain rounded-full"
                   />
                 </div>
